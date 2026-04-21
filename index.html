@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa Horizon ‚Äî Architecture Brutaliste Ann√©es 70 ¬∑ Saint-√âtienne</title>
+<meta name="description" content="Villa Horizon : exemplaire unique en France d'architecture brutaliste des ann√©es 70. Plans originaux disponibles. Saint-√âtienne, Loire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ‚îÄ‚îÄ Reset & Base ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --concrete-dark: #2c2c2c;
+  --concrete-mid: #4a4a4a;
+  --concrete-light: #8a8a8a;
+  --stone: #b5b0a8;
+  --warm-white: #f5f2ed;
+  --cream: #faf8f5;
+  --wood-light: #c8a882;
+  --wood-mid: #a67c52;
+  --wood-dark: #8b6339;
+  --accent: #d4c5b0;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--concrete-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ‚îÄ‚îÄ Reveal Animation ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* ‚îÄ‚îÄ Navigation ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(250, 248, 245, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 1rem 3rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--concrete-dark);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--concrete-mid);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--wood-mid);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--concrete-dark); }
+.nav-links a:hover::after { width: 100%; }
+.nav-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--wood-mid);
+  font-size: 0.7rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  color: var(--wood-mid) !important;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.nav-contact-link::after { display: none !important; }
+.nav-contact-link:hover {
+  background: var(--wood-mid);
+  color: var(--cream) !important;
+}
+.nav-contact-link svg { width: 13px; height: 13px; }
+
+.nav-toggle { display: none; cursor: pointer; background: none; border: none; padding: 0.5rem; }
+.nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--concrete-dark); margin: 6px 0; transition: all 0.3s; }
+
+/* ‚îÄ‚îÄ Hero ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8rem 2rem 6rem;
+  position: relative;
+  background: linear-gradient(170deg, var(--cream) 0%, #ede8e0 50%, var(--warm-white) 100%);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 15%; right: 8%;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 168, 130, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 10%; left: 5%;
+  width: 200px; height: 200px;
+  border: 1px solid rgba(180, 160, 140, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.65rem 1.8rem;
+  border: 1px solid var(--wood-mid);
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.hero-badge span {
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--wood-dark);
+  font-weight: 500;
+}
+.hero-badge-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--wood-light);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--concrete-dark);
+  max-width: 880px;
+  margin-bottom: 1.8rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--wood-mid);
+}
+.hero-subtitle {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-weight: 300;
+  color: var(--concrete-light);
+  max-width: 580px;
+  line-height: 1.9;
+  margin-bottom: 2.5rem;
+}
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 3rem;
+}
+.hero-location svg { width: 14px; height: 14px; color: var(--wood-light); }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--concrete-dark);
+  color: var(--concrete-dark);
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.4s;
+  background: transparent;
+}
+.hero-cta:hover {
+  background: var(--concrete-dark);
+  color: var(--cream);
+}
+.hero-cta svg { width: 16px; height: 16px; transition: transform 0.3s; }
+.hero-cta:hover svg { transform: translateX(4px); }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+.scroll-indicator span {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--stone), transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ‚îÄ‚îÄ Section Commons ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+section { padding: 7rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--wood-mid);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: var(--concrete-dark);
+}
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--wood-light);
+  margin-bottom: 2.5rem;
+}
+
+/* ‚îÄ‚îÄ Features ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.features { background: var(--cream); }
+.features-intro {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--concrete-mid);
+  max-width: 680px;
+  line-height: 1.9;
+  margin-bottom: 4rem;
+}
+.features-intro strong {
+  color: var(--concrete-dark);
+  font-weight: 500;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.feature-card {
+  padding: 2.5rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: var(--warm-white);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+.feature-icon {
+  pâ€ad: 44px;
+  height: 44px;
+  margin-bottom: 1.5rem;
+  color: var(--wood-mid);
+}
+.feature-card h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: var(--concrete-dark);
+}
+.feature-card p {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--concrete-light);
+  line-height: 1.85;
+}
+
+/* ‚îÄ‚îÄ Gallery ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.gallery { background: var(--concrete-dark); padding: 7rem 2rem; }
+.gallery .section-label { color: var(--wood-light); }
+.gallery .section-title { color: var(--warm-white); }
+.gallery .section-divider { background: var(--wood-mid); }
+.gallery-subtitle {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--stone);
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+.gallery-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+.gallery-item:nth-child(2) { grid-column: 2; grid-row: 1; }
+.gallery-item:nth-child(3) { grid-column: 3; grid-row: 1; }
+.gallery-item:nth-child(4) { grid-column: 1 / span 1; grid-row: 2; }
+.gallery-item:nth-child(5) { grid-column: 2 / span 2; grid-row: 2; }
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item:nth-child(-n+3) { aspect-ratio: 4/3; }
+.gallery-item:nth-child(4) { aspect-ratio: 4/3; }
+.gallery-item:nth-child(5) { aspect-ratio: 16/7.5; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s;
+  filter: brightness(0.88) saturate(0.95);
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+  filter: brightness(1) saturate(1);
+}
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.35) 0%, transparent 55%);
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.gallery-item:hover::after { opacity: 0; }
+.gallery-caption {
+  position: absolute;
+  bottom: 1rem; left: 1.2rem;
+  z-index: 2;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  transition: opacity 0.4s;
+}
+.gallery-item:hover .gallery-caption { opacity: 0; }
+.gallery-count {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--concrete-light);
+}
+
+/* ‚îÄ‚îÄ Lightbox ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.94);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.lightbox.active { opacity: 1; pointer-events: auto; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  transform: scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+.lightbox.active img { transform: scale(1); }
+.lightbox-close {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+.lightbox-close:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+.lightbox-counter {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.5);
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  width: 50px; height: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+.lightbox-nav:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+}
+.lightbox-prev { left: 2rem; }
+.lightbox-next { right: 2rem; }
+
+/* ‚îÄ‚îÄ Plans ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.plans { background: var(--warm-white); }
+.plans-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+.plans-text p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--concrete-mid);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.plans-highlight {
+  padding: 2rem 2.5rem;
+  border-left: 2px solid var(--wood-mid);
+  background: var(--cream);
+  margin-bottom: 2rem 0;
+}
+@keyframes float { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+.plans-highlight p { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--concrete-dark); margin-bottom: 0; line-height: 1.7; }
+.plans-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+.plans-graphic { width: 100%; max-width: 420px; aspect-ratio: 1; border: 1px solid rgba(0,0,0,0.08); background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 3rem; }
+.plans-graphic svg { color: var(--stone); }
+.plans-graphic span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--concrete-light); }
+.btn-plans { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2.2rem; background: var(--concrete-dark); color: var(--cream); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--concrete-dark); cursor: pointer; transition: all 0.4s; }
+.btn-plans:hover { background: transparent; color: var(--concrete-dark); }
+
+/* ‚îÄ‚îÄ Contact ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+.contact { background: var(--cream); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; }
+.contact-info h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 300; margin-bottom: 1.5rem; }
+.contact-info p { font-size: 0.9rem; font-weight: 300; color: var(--concrete-light); line-height: 1.9; margin-bottom: 2.5rem; }
+.contact-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; font-size: 0.88rem; color: var(--concrete-mid); }
+.contact-detail svg { color: var(--wood-mid); flex-shrink: 0; }
+.contact-detail a { color: var(--concrete-dark); text-decoration: none; font-weight: 400; border-bottom: 1px solid var(--wood-light); padding-bottom: 1px; transition: border-color 0.3s, color 0.3s; }
+.contact-detail a:hover { color: var(--wood-mid); border-color: var(--wood-mid); }
+.contact-email-cta { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 1.8rem; padding: 0.85rem 1.8rem; background: var(--wood-mid); color: var(--cream); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--wood-mid); transition: all 0.4s; }
+.contact-email-cta:hover { background: transparent; color: var(--wood-mid); }
+.contact-email-cta svg { width: 15px; height: 15px; }
+.contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--concrete-light); font-weight: 500; }
+.form-group input, .form-group textarea, .form-group select { padding: 0.9rem 1rem; border: 1px solid rgba(0,0,0,0.1); background: var(--warm-white); font-family: var(--sans); font-size: 0.9rem; font-weight: 300; color: var(--concrete-dark); outline: none; transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--wood-mid); box-shadow: 0 0 0 3px rgba(166, 124, 82, 0.08); }
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-group select { cursor: pointer; }
+.btn-submit { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.1rem 2.5rem; background: var(--concrete-dark); color: var(--cream); border: 1px solid var(--concrete-dark); font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.4s; width: fit-content; }
+.btn-submit:hover { background: transparent; color: var(--concrete-dark); }
+.form-success { display: none; text-align: center; padding: 3rem 2rem; }
+.form-success.show { display: block; }
+.form-success svg { color: var(--wood-mid); margin-bottom: 1rem; }
+.form-success h4 { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.85rem; color: var(--concrete-light); font-weight: 300; }
+
+/* ‚îÄ‚îÄ Footer ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ‚îÄ */
+footer { background: var(--concrete-dark); color: var(--stone); padding: 4rem 2rem 2rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 2rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-logo { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm-white); margin-bottom: 0.6rem; }
+.footer-tagline { font-size: 0.68rem; color: var(--concrete-light); letter-spacing: 0.1em; line-height: 1.6; }
+.footer-nav { display: flex; gap: 2rem; }
+.footer-nav a { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.3s; }
+.footer-nav a:hover { color: var(--warm-white); }
+.footer-contact { text-align: right; }
+.footer-contact-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--concrete-light); margin-bottom: 0.5rem; }
+.footer-email a { font-size: 0.82rem; color: var(--wood-light); text-decoration: none; border-bottom: 1px solid rgba(200, 168, 130, 0.3); padding-bottom: 2px; transition: color 0.3s, border-color 0.3s; }
+.footer-email a:hover { color: var(--warm-white); border-color: var(--warm-white); }
+.footer-location { font-size: 0.7rem; color: var(--concrete-light); margin-top: 0.4rem; letter-spacing: 0.05em; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; text-align: center; font-size: 0.68rem; color: var(--concrete-light); letter-spacing: 0.08em; }
+
+@media (max-width: 1024px) { .features-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; } .plans-content { grid-template-columns: 1fr; gap: 3rem; } .contact-layout { grid-template-columns: 1fr; gap: 3rem; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } .gallery-item:nth-child(1) { grid-column: 1; grid-row: 1; } .gallery-item:nth-child(2) { grid-column: 2; grid-row: 1; } .gallery-item:nth-child(3) { grid-column: 1; grid-row: 2; } .gallery-item:nth-child(4) { grid-column: 2; grid-row: 2; } .gallery-item:nth-child(5) { grid-column: 1 / span 2; grid-row: 3; } .gallery-item:nth-child(-n+4) { aspect-ratio: 4/3; } .gallery-item:nth-child(5) { aspect-ratio: 16/7; } .footer-inner { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; } .footer-contact { text-align: center; } .footer-nav { justify-content: center; } }
+
+@media (max-width: 768px) { nav { padding: 1rem 1.5rem; } nav.scrolled { padding: 0.8rem 1.5rem; } .nav-links { position: fixed; top: 0; right: -100%; width: 75%; max-width: 320px; height: 100vh; background: var(--cream); flex-direction: column; padding: 5rem 2.5rem; gap: 2rem; transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: -10px 0 40px rgba(0,0,0,0.1); } .nav-links.open { right: 0; } .nav-contact-link { margin-top: 1rem; align-self: flex-start; } .nav-toggle { display: block; z-index: 110; } .nav-toggle.active span*nth-child(1) { transform: rotate(45deg) translate(5px, 5px); } .nav-toggle.active span*nth-child(2) { opacity: 0; } .nav-toggle.active spanäõùX⁄[
+ H»ò[úŸõ‹õNàõ›]JMYY Hò[ú€]J\M\
+N»Hö\õÀXòYŸH»Y[ôŒàç\ô[HKåúô[N»ÿ\àéô[N»Hö\õÀXòYŸH‹[à»õ€ù\⁄^ôNàçúô[N»]\ã\‹X⁄[ôŒàåN[N»HôôX]\ô\ÀY‹öY»‹öY][\]KX€€[[úŒàYúé»Hôÿ[\ûKY‹öY»‹öY][\]KX€€[[úŒàYúé»Hôÿ[\ûKZ][NõùX⁄[
+äH»‹öYX€€[[éàN»‹öY\õ›Œà]]Œ»\‹X›\ò][ŒàÃ»Z[\‹ù[ù»Hôõ‹õK\õ›»»‹öY][\]KX€€[[úŒàYúé»HŸX›[€à»Y[ôŒà\ô[HKç\ô[N»Hö\õ»»Y[ôŒà‹ô[HKç\ô[H\ô[N»HBãõò]ã[›ô\õ^H»‹⁄][€éàö^Y»[úŸ]à»òX⁄Ÿ‹õ›[ôàôÿòJå N»ãZ[ô^àL»‹X⁄]Nà»⁄[ù\ãY]ô[ùŒàõ€ôN»ò[ú⁄][€éà‹X⁄]HçŒ»Bãõò]ã[›ô\õ^KòX›]ôH»‹X⁄]NàN»⁄[ù\ãY]ô[ùŒà]]Œ»Bè‹›[OÇè⁄XYÇèõŸOÇè]à€\‹œHõò]ã[›ô\õ^HàYHõò]ì›ô\õ^HèèŸ]èÇèò]àYHõò]òò\àèÇàHôYèHà»à€\‹œHõò]ã[Ÿ€»èïö[H‹ö^õ€èÿOÇà[€\‹œHõò]ã[[ö‹»àYHõò]ì[ö‹»èÇàOèHôYèHà‹õ⁄ô]èîõ⁄ô]ÿOè€OÇàOèHôYèHàŸÿ[\öYHèëÿ[\öYOÿOè€OÇàOèHôYèHà‹[ú»èî[úœÿOè€OÇàOèHôYèHàÿ€€ùX›èê€€ùX›ÿOè€OÇàOèHôYèHõXZ[ŒõX\òŸ[úò[[€ô‹ò[ôŸKôúàà€\‹œHõò]ãX€€ùX›[[ö»èÇà›ô»öY]–õﬁHåççàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèèôX›HåààOHçà⁄YHååàZY⁄HåMààûHåàãœè€[[ôH⁄[ùœHåãLãL»åããœè‹›ôœÇàõ›\»0ÍX‹ö\ôBàÿOè€OÇà›[Çàù]€à€\‹œHõò]ã]ŸŸ€HàYHõò]ïŸŸ€Hà\öXK[Xô[HìY[ùHèÇà‹[èè‹‹[èè‹[èè‹‹[èè‹[èè‹‹[èÇàÿù]€èÇè€ò]èÇèŸX›[€à€\‹œHö\õ»àYHö\õ»èÇà]à€\‹œHö\õÀXòYŸHô]ôX[èÇà‹[èê[õ∞ÍY\»Ã‹‹[èÇà]à€\‹œHö\õÀXòYŸKY]öY\àèèŸ]èÇà‹[èë^[\Z\ôH[ö\]YH[àúò[òŸO‹‹[èÇàŸ]èÇàH€\‹œHúô]ôX[ô]ôX[Y[^KLHèïö[H‹ö^õ€èúèì	‚\]Z[XúôH[ùôH[Oêúù][\€YOŸ[Oèúèô]ò]\ôO⁄OÇà€\‹œHö\õÀ\›Xù]Hô]ôX[ô]ôX[Y[^KLàèê€€ú›ùZ]H[ú»\»[õ∞ÍY\»ÃŸ]^[\Z\ôH[ö\]YH[àúò[òŸH[YHHZ\‹ÿ[òŸHH∞Í]€àúù]]^[õ‹ò[X\»ò]\ô[»HH⁄\ôH8†%[à⁄YãY	Òd›]úôH\ò⁄]X›\ò[0ËôY0ÍX€›]úö\ãè‹Çà]à€\‹œHö\õÀ[ÿÿ][€àô]ôX[ô]ôX[Y[^KL»èÇà›ô»öY]–õﬁHåççàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèè]HìLåHLÃÀNHLÀNHL‹ÀNKMãNKLLÿNHHHNàãœè⁄\ò€HﬁHåLààﬁOHåLàèHå»ãœè‹›ôœÇàÿZ[ùp‚]Y[õôH0≠»⁄\ôH0≠»ààŸ]èÇàHôYèHàŸÿ[\öYHà€\‹œHö\õÀX›Hô]ôX[ô]ôX[Y[^KMèÇà0ÍX€›]úö\à[à[XYŸ\¬à›ô»öY]–õﬁHåççàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèè]HìMHLöMLLà[»ÀM»»ãœè‹›ôœÇàÿOÇà]à€\‹œHúÿ‹õ€Z[ôXÿ]‹àèÇà‹[èîÿ‹õ€‹‹[èÇà]à€\‹œHúÿ‹õ€[[ôHèèŸ]èÇàŸ]èÇè‹ŸX›[€èÇèŸX›[€à€\‹œHôôX]\ô\»ãYHúõ⁄ô]èÇà]à€\‹œHúŸX›[€ãZ[õô\àèÇà€\‹œHúŸX›[€ã[Xô[ô]ôX[èìH€€òŸ\‹Çàà€\‹œHúŸX›[€ã]]Hô]ôX[èï[ôHö\⁄[€à\ò⁄]X›\ò[Oúèô	Ÿ^Ÿ\[€è⁄èÇà]à€\‹œHúŸX›[€ãY]öY\àô]ôX[èèŸ]èÇà€\‹œHôôX]\ô\ÀZ[ùõ»ô]ôX[èÇà€€∞È›YH[ú»\»[õ∞ÍY\»NMÃ0ËÿZ[ùp‚]Y[õôH]›õ€ôœù[ö\]YH[à€€àŸ[úôH›\àH\úö]⁄\ôHúò[∞ÈÿZ\œ‹›õ€ôœãö[H‹ö^õ€à∞ÍX€€ò⁄[YHHZ\‹ÿ[òŸHúù]HH∞Í]€à]ôX»H›XŸ]\à‹ôÿ[ö\]YHH^\ÿYŸH›0Í\[õ⁄\Àà⁄\]YHõ€[YK⁄\]YH›]ô\ù\ôH‹∞ÍYH[àX[Ÿ›YH\õX[ô[ù[ùôH	⁄[ù0Í\öY]\à]	Ÿ^0Í\öY]\ãÇà‹Çà]à€\‹œHôôX]\ô\ÀZ[ôõ»ãYHôôX]\ô\ÀY‹öYèÇà]à€\‹œHôôX]\ôKXÿ\ôô]ôX[èÇà›ô»€\‹œHôôX]\ôKZX€€ààöY]–õﬁHåàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèèôX›HçàOHéà⁄YHåNàZY⁄HåÃààûHåHãœèôX›HåçààOHåMàà⁄YHåNàZY⁄HåçàûHåHãœè[ôHOHçàLOHååàèHååààLèHååãœè[ôHOHåçààLOHåéàèHçàLèHåéãœè‹›ôœÇàœïõ€[pÍ]öYHÍ[€pÍ]ö\]YO⁄œÇàï[àô]HHX\‹Ÿ\»ôX›[ô›[Z\ô\»[Xúö\]pÍY\»€€\‹ŸH[ôH⁄[›Y]H]YX⁄Y]\ŸH]0Í\]Z[Xú∞ÍYKà\»õ€[Y\»…Í]YŸ[ù]ôX»∞ÍX⁄\⁄[€ã‹∞ÍX[ù\»\úò\‹Ÿ\»[à‹òY[ú»]\»\ú‹X›]ô\»⁄[ôŸX[ù\»Ÿ[€à	ÿ[ô€HHùYKè‹ÇàŸ]èÇà]à€\‹œHôôX]\ôKXÿ\ôô]ôX[ô]ôX[Y[^KLHèÇà›ô»€\‹œHôôX]\ôKZX€€ààöY]–õﬁHåàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèè⁄\ò€HﬁHåçàﬁOHåçàèHåMãœè⁄\ò€HﬁHåçàﬁOHåçàèHéãœè[ôHOHåçàLOHçàèHåçàLèHåLãœè[ôHOHåçàLOHåŒàèHåçàLèHçãœè[ôHOHçàLOHåçàèHåLàLèHåçãœè[ôHOHåŒàLOHåçàèHçàLèHåçãœè‹›ôœÇàœï›\àﬁ[[ôö\]YH[à∞Í]€è⁄œÇà∞‚[0Í[Y[ùŸ[ùò[]⁄Y€ò]\ôHHHö[K[ôH›\àﬁ[[ôö\]YH[à∞Í]€àúù]…Í[0ÍôH[[à\ôH€Y\›\]YKà[HXúö]H[à\ÿÿ[Y\à0Í[X€ÎŸ[òZY€∞ÍHH[ZpÍôH∞Í[ö][Kô[X[ù\»ö]ôX]^[ú»[ôH\ÿŸ[ú⁄[€à€€ù[\]]ôKè‹ÇàŸ]èÇà]à€\‹œHôôX]\ôKXÿ\ôô]ôX[ô]ôX[Y[^KLàèÇà›ô»€\‹œHôôX]\ôKZX€€ààöY]–õﬁHåàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèèôX›HçààOHçàà⁄YHåÕààZY⁄HåÕààûHåHãœè[ôHOHçààLOHåçàèHçààLèHåçà›õ⁄ŸKY\⁄\úò^OHç»ãœè[ôHOHåçàLOHçààèHåçàLèHçàà›õ⁄ŸKY\⁄\úò^OHç»ãœè]HìLLŒÃNéÃÃãŒåàà›õ⁄ŸK]⁄YHåKåàãœè‹›ôœÇàœëò|ÈÿY\»ö]∞ÍY\»[õ‹ò[Z\]Y\œ/h3>
+        <p>De g√©n√©reuses fa√ßades en verre du sol au plafond dissolvent la fronti√®re entre architecture et paysage. La lumi√®re naturels de la Loire devient une ¡ôuvre vivante int√©gr√©e au quotidien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="gallery", id="galerie">
+  <div class="section-inner">
+    <p class="section-label reveal">Vues du Projet</p>
+    <h2 class="section-title reveal">Galerie Photographique</h2>
+    <div class="section-divider reveal"></d v>
+    <p class="gallery-subtitle reveal">Cinq perspectives pour appr√©cier l'int√©gration de la villa dans son √©crin naturel.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" data-index="0"><img src="https://customer-assets.emergentagent.com/wingman/7205388c-82aa-49b3-910c-2cd464800dd3/attachments/54d89a5988e24aa980c1471057db9160_face%20arrie_re.jpeg" alt="Villa Horizon ‚Äî Face arri√®re" loading="lazy"><span class="gallery-caption">Face Arri√®re</span></div>
+      <div class="gallery-item reveal reveal-delay-1" data-index="1"><img src="https://customer-assets.emergentagent.com/wingman/7205388c-82aa-49b3-910c-2cd464800dd3/attachments/c61901e3bbe644ada08e96#d90e97a0c_Plan.png" alt="Villa Horizon ‚Äî Plan du Rez-de-Chauss√©e" loading="lazy"><span class="gallery-caption">Plan de la Villa</span></div>
+      <div class="gallery-item reveal reveal-delay-2" data-index="2"><img src="https://customer-assets.emergentagent.com/wingman/7205388c-82aa-49b3-910c-2cd464800dd3/attachments/8e342fb0cfa44675a717fe7886adab0b_Plan%20e_tage.png" alt="Villa Horizon ‚Äî Plan de l'√re" loading="lazy"><span class="gallery-caption">Plan de l'√re</span></div>
+      <div class="gallery-item reveal" data-index="3"><img src="https://customer-assets.emergentagent.com/wingman/7205388c-82aa-49b3-910c-2cd464800dd3/attachments/9cafe172b6f843788459a240f553f5f6_IMG_3875.jpeg" alt="Villa Horizon ‚Äî Vue du jardin" loading="lazy"><span class="gallery-caption">Vue du Jardin</span></div>
+      <div class="gallery-item reveal reveal-delay-1" data-index="4"><img src="https://customer-assets.emergentagent.com/wingman/7205388c-82aa-49b3-910c-2cd464800dd3/attachments/51bb94454666405cbd6fb16c3c257f89_IMG_3885.jpeg" alt="Villa Horizon ‚Äî Vue paysag√®re" loading="lazy"><span class="gallery-caption">Vue Paysag√®re</span></div>
+    </div>
+    <p class="gallery-count reveal">5 photographies ¬∑ Cliquez pour agrandir</p>
+  </div>
+</section>
+<div class="lightbox", id="lightbox">
+  <button class="lightbox-close", id="lightboxClose" aria-label="Fermer">‚úï</button>
+  <button class="lightbox-nav lightbox-prev", id="lightboxPrev", aria-label="Pr√©c√©dent">‚Äπ</button>
+  <img src="" alt="Vue agrandie", id="lightboxImg">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Suivant">‚Ä∫</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+<section class="plans", id="plans">
+  <div class="section-inner">
+    <div class="plans-content">
+      <div class="plans-text">
+        <p class="section-label reveal">Plans & Construction</p>
+        <h2 class="section-title reveal">Concr√©tisez cette vision</h2>
+        <div class="section-divider reveal"></div>
+        <p class="reveal">Villa Horizon n'est pas seulement un concept : c'est un projet constructible, pens√© dans ses moindres d√©tails. L'ensemble des plans architecturaux originaux sont disponibles pour les passionn√©s souhaitant donner vie √† cette vision unique.</p>
+        <div class="plans-highlight reveal"><p>¬´ Chaque plan raconte l'histoire d'un espace. Nous mettons √† votre disposition l'int√©gralit√© de notre travail pour que vous puissiez construire cette architecture d'exception. ¬ª</p></div>
+        <p class="reveal">Que vous soyez un particulier √† la recherche de votre future r√Ωsidence ou un promoteur aux projets singuliers, nous vous accompagnons dans l'int√©gralit√© de la r√©alisation.</p>
+        <a href="mailto:marcel.ramond@Orange.fr/subject=Demande%20de%20plans%20-%20Villa%20Horizon" class="btn-plans reveal" style="margin-top: 1.5rem;">Demander les plans<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="plans-visual reveal">
+        <div class="plans-graphic"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1"><rect x="10" y="10" width="60" height="60"/><rect x="18" y1="18" width="20" height="15"/><rect x="42" y1="18" width="20" height="15"/><rect x="18" y="40" width="44" height="22"/><circle cx="40" cy="51" r="6"/><line x1="10" y1="36" x2="70" y2="36" stroke-dasharray="3 2"/><line x1="40" y1="10" x2="40" y2="36" stroke-dasharray="3 2"/></svg><span>Plans Architecturaux Originaux</span><span style="font-size: 0.6rem; color: var(--stone);">Disponibles sur demande</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact", id="contact">
+  <div class="section-inner">
+    <p class="section-label reveal">Prendre Contact</p>
+    <h2 class="section-title reveal">Parlons de votre projet</h2>
+    <div class="section-divider reveal"></div>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <h3>Nous sommes √† votre √©coute</h3>
+        <p>Vous souhaitez en savoir plus sur Villa Horizon, obtenir les plans architecturaux ou discuter de l'adaptation du projet √† votre terrain ? N'h√©sitez pas √† nous contacter.</p>
+        <div class="contact-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg><a href="mailto:marcel.ramond@Orange.fr">marcel.ramond@Orange.fr</a></div>
+        <div class="contact-detail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Saint-√âtienne, Loire ‚Äî 42 000</span></div>
+        <a href="mailto:marcel.ramond@Orange.fr?subject=Villa%20Horizon%20-%20Demande%20d'information" class="contact-email-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>Envoyer un email directement</a>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group"><label for="name">Nom</label><input type="text" id="name" name="name" placeholder="Votre nom" required></div>
+            <div class="footer-nav-group"><label for="email">Email</label><input type="email" id="i[XZ[àò[YOHô[XZ[àXŸZ€\èHùõ›ôP[XZ[ò€€Hàô\]Z\ôYèŸ]èÇàŸ]èÇà]à€\‹œHôõ‹õKY‹õ›\èèXô[õ‹èHú›XöôX›èî›Zô]€Xô[èŸ[X›YHú›XöôX›àò[YOHú›XöôX›èè‹[€àò[YOHàà\ÿXõYŸ[X›Yê⁄⁄\⁄\‹Ÿ^à[à›Zô]€‹[€èè‹[€àò[YOHú[ú»èìÿù[ö\à\»[ú»\ò⁄]X›\ò]^€‹[€èè‹[€àò[YOHö[ôõ»èí[ôõ‹õX][€ú»Í[∞Í\ò[\œ€‹[€èè‹[€àò[YOHò€€Xõ‹ò][€àèîõ‹‹⁄][€àH€€Xõ‹ò][€è€‹[€èè‹[€àò[YOHõ›\àèê]]ôO€‹[€èè‹Ÿ[X›èŸ]èÇà]à€\‹œHôõ‹õKY‹õ›\èèXô[õ‹èHõY\‹ÿYŸHèìY\‹ÿYŸO€Xô[è^\ôXHYHõY\‹ÿYŸHàò[YOHõY\‹ÿYŸHàXŸZ€\èHë1*X‹ö]ô^àõ›ôHõ⁄ô]›Hõ›ôH[X[ôKããààô\]Z\ôYè›^\ôXOèŸ]èÇàù]€à\OHú›XõZ]à€\‹œHòùã\›XõZ]èë[ùõﬁY\àHY\‹ÿYŸO›ô»⁄YHåMààZY⁄HåMààöY]–õﬁHåççàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèè]HìLåàìLHL»ãœè]HìLåàìMHåìLHL”àSåàñàãœè‹›ôœèÿù]€èÇàŸõ‹õOÇà]à€\‹œHôõ‹õK\›XÿŸ\‹»ãYHôõ‹õT›XÿŸ\‹»èè›ô»⁄YHçàZY⁄HçàöY]–õﬁHåççàö[Hõõ€ôHà›õ⁄ŸOHò›\úô[ù€€‹àà›õ⁄ŸK]⁄YHåKçHèè]HìLåàLKååLòLLLHKMKéLÀNKåMãœè€[[ôH⁄[ùœHååàLàMåHHLKåHãœè‹›ôœèìY\‹ÿYŸH[ùõﬁYYO⁄èìY\ò⁄H›\àõ›ôH[ù0Í\∞Íùàõ›\»õ›\»∞Í\€ôõ€ú»[ú»\»\»úôYú»0Í[Z\Àè‹èŸ]èÇàŸ]èÇàŸ]èÇàŸ]èÇè‹ŸX›[€èÇèõ€›\èÇà]à€\‹œHôõ€›\ãZ[õô\àèÇà]à€\‹œHôõ€›\ãXúò[ôèè]à€\‹œHôõ€›\ã[Ÿ€»èïö[H‹ö^õ€èŸ]èè]à€\‹œHôõ€›\ã]Y€[ôHèê\ò⁄]X›\ôHúù][\›H0≠»[õ∞ÍY\»Ãúèë^[\Z\ôH[ö\]YH[àúò[òŸOŸ]èèŸ]èÇà]à€\‹œHôõ€›\ã[ò]àèèHôYèHà‹õ⁄ô]èîõ⁄ô]ÿOèHôYèHàŸÿ[\öYHèëÿ[\öYOÿOèHôYèHà‹[ú»èî[úœÿOèHôYèHàÿ€€ùX›èê€€ùX›ÿOèŸ]èÇà]à€\‹œHôõ€›\ãX€€ùX›èè]à€\‹œHôõ€›\ãX€€ùX›[Xô[èê€€ùX›Ÿ]èè]à€\‹œHôõ€›\ãY[XZ[èèHôYèHõXZ[ŒõX\òŸ[úò[[€ô‹ò[ôŸKôúàèõX\òŸ[úò[[€ô‹ò[ôŸKôúèÿOèŸ]èè]à€\‹œHôõ€›\ã[ÿÿ][€àèîÿZ[ùp‚]Y[õôH0≠»àŸ]èèŸ]èÇàŸ]èÇà]à€\‹œHôõ€›\ãXõ›€Hèè∞™Håçàö[H‹ö^õ€à8†%›\»õ⁄]»∞Í\Ÿ\ù∞Í\»0≠»[àõ⁄ô]\ò⁄]X›\ò[[ö\]YO‹èŸ]èÇèŸõ€›\èÇèÿ‹ö\Çäù[ò›[€ä
+H¬à	›\ŸH›öX›	Œ¬àò\àô]ôX[»Hÿ›[Y[ùú]Y\ûTŸ[X›‹ê[
+	Àúô]ôX[	 N¬àò\àô]ôX[ÿúŸ\ùô\àHô]»[ù\úŸX›[€ìÿúŸ\ùô\äù[ò›[€ä[ùöY\ H»[ùöY\Àôõ‹ëXX⁄
+ù[ò›[€ä[ùûJH»Yà
+[ùûKö\“[ù\úŸX›[ô H»[ùûKù\ôŸ]ò€\‹”\›òY
+	›ö\⁄XõI N»ô]ôX[ÿúŸ\ùô\ãù[õÿúŸ\ùôJ[ùûKù\ôŸ]
+N»HJN»K»ô\⁄€àåLãõ€›X\ô⁄[éà	ÃLÃ	»JN¬àô]ôX[Àôõ‹ëXX⁄
+ù[ò›[€ä[
+H»ô]ôX[ÿúŸ\ùô\ãõÿúŸ\ùôJ[
+N»JN¬àò\àò]àHÿ›[Y[ùôŸ][[Y[ùûRY
+	€ò]òò\â N¬àò\àX⁄⁄[ô»Hò[ŸN¬à⁄[ô›ÀòY]ô[ù\›[ô\ä	‹ÿ‹õ€	Àù[ò›[€ä
+H»Yà
+]X⁄⁄[ô H»ô\]Y\›[ö[X][€ëúò[YJù[ò›[€ä
+H»ò]ãò€\‹”\›ùŸŸ€J	‹ÿ‹õ€Y	À⁄[ô›Àúÿ‹õ€Hàå
+N»X⁄⁄[ô»Hò[ŸN»JN»X⁄⁄[ô»HùYN»HJN¬àò\àŸŸ€HHÿ›[Y[ùôŸ][[Y[ùûRY
+	€ò]ïŸŸ€I N¬àò\à[ö‹»Hÿ›[Y[ùôŸ][[Y[ùûRY
+	€ò]ì[ö‹… N¬àò\à›ô\õ^HHÿ›[Y[ùôŸ][[Y[ùûRY
+	€ò]É›ô\õ^I N¬àù[ò›[€à‹[ìò]ä
+H»ŸŸ€Kò€\‹”\›òY
+	ÿX›]ôI N»[ö‹Àò€\‹”\›òY
+	€‹[â N»›ô\õ^Kò€\‹”\›òY
+	ÿX›]ôI N»ÿ›[Y[ùòõŸKú›[Kõ›ô\ôõ›»H	⁄Y[âŒ»Bàù[ò›[€à€‹ŸSò]ä
+H»‹Y€Kò€\‹”\›úô[[›ôJ	ÿX›]ôI N»[ö‹Àò€\‹”\›úô[[›ôJ	€‹[â N»›ô\õ^Kò€\‹”\›úô[[›ôJ	ÿX›]ôI N»ÿ›[Y[ùòõŸKú›[Kõ›ô\ôõ›»H	…Œ»BàŸŸ€KòY]ô[ù\›[ô\ä	ÿ€X⁄…Àù[ò›[€ä
+H»Yà
+[ö‹Àò€\‹”\›ò€€ùZ[ú 	€‹[â JH»€‹ŸSò]ä
+N»H[ŸH»‹[ìò]ä
+N»HJN¬à›ô\õ^KòY]ô[ù\›[ô\ä	ÿ€X⁄…À€‹ŸSò]äN¬à[ö‹Àú]Y\ûTŸ[X›‹ê[
+	ÿI Kôõ‹ëXX⁄
+ù[ò›[€äJH»KòY]ô[ù\›[ô\ä	ÿ€X⁄À€‹ŸSò]äN»JN¬àò\àÿ[\ûR][\»Hÿ›[Y[ùú]Y\ûTŸ[X›‹ê[
+	Àôÿ[\ûKZ][I N¬àò\àY⁄õﬁHÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁ	 N¬àò\àY⁄õﬁ[Y»Hÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁ[Y… N¬àò\àY⁄õﬁ€‹ŸHHÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁ€‹ŸI N¬àò\àY⁄õﬁô]àHÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁô]â N¬àò\àY⁄õﬁô^Hÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁô^	 N¬àò\àY⁄õﬁ€›[ù\àHÿ›[Y[ùôŸ][[Y[ùûRY
+	€Y⁄õﬁ€›[ù\â N¬àò\à[XYŸ\»H\úò^Kôúõ€Jÿ[\ûR][\ KõX\
+ù[ò›[€ä][JH»ô]\õà][Kú]Y\ûTŸ[X›‹ä	⁄[Y… Kú‹òŒ»JN¬àò\à›\úô[ù[ô^H¬àù[ò›[€à\]P€›[ù\ä
+H»Y⁄õﬁ€›[ù\ãù^€€ù[ùH
+›\úô[ù[ô^
+»JH
+»	»»	»
+»[XYŸ\Àõ[ô›»Bàù[ò›[€à‹[ìY⁄õﬁ
+[ô^
+H»›\úô[ù[ô^H[ô^»Y⁄õﬁ[YÀú‹ò»H[XYŸ\÷ÿ›\úô[ù[ô^N»\]P€›[ù\ä
+N»Y⁄õﬁò€\‹”\›òY
+	ÿX›]ôI N»ÿ›[Y[ùòõŸKú›[Kõ›ô\ôõ›»H	⁄Y[âŒ»Bàù[ò›[€à€‹ŸSò]ä
+H»Y⁄õﬁò€\‹”\›úô[[›ôJ	ÿX›]ôI N»ÿ›[Y[ùòõŸKú›[Kõ›ô\ôõ›»H	…Œ»Bàù[ò›[€àò]öYÿ]Sä\äH»›\úô[ù[ô^H
+›\úô[ù[ô^
+»\à
+»[XYŸ\Àõ[ô›
+H	H[XYŸ\Àõ[ô›»Y⁄õﬁ[YÀú›[Kõ‹X⁄]HH	Ã	Œ»Y⁄õﬁ[YÀú›[Kùò[úŸõ‹õHH	‹ÿÿ[JéMJIŒ»Ÿ][Y[›]
+ù[ò›[€ä
+H»Y⁄õﬁ[YÀú‹ò»H[XYŸ\÷ÿ›\úô[ù[ô^N»Y⁄õﬁ[YÀú›[Kõ‹X⁄]HH	ÃIŒ»Y⁄õﬁ[YÀú›[Kùò[úŸõ‹õHH	‹ÿÿ[JJIŒ»\]P€›[ù\ä
+N»Kå
+N»Bàÿ[\ûR][\Àôõ‹ëXX⁄
+ù[ò›[€ä][JH»][KòY]ô[ù\›[ô\ä	ÿ€X⁄…Àù[ò›[€ä
+H»‹[ìY⁄õﬁ
+\úŸR[ù
+][Kô]\Ÿ]ö[ô^
+JN»JN»JN¬àZX†Ü—âΩ·±ΩÕîπÖëëŸïπ—1•Õ—ïπï»†ùç±•ç¨ú∞Åç±ΩÕï1•ù°—âΩ‡§Ï(ÄÅ±•ù°—âΩ·A…ïÿπÖëëŸïπ—1•Õ—ïπï»†ùç±•ç¨ú∞Åô’πç—•Ω∏†§ÅÏÅπÖŸ•ùÖ—ï1†¥ƒ§ÏÅÙ§Ï(ÄÅ±•ù°—âΩ·9ï·–πÖëëŸïπ—1•Õ—ïπï»†ùç±•ç¨∞Åô’πç—•Ω∏†§ÅÏÅπÖŸ•ùÖ—ï1†ƒ§ÏÅÙ§Ï(ÄÅ±•ù°—âΩ‡πÖëëŸïπ—1•Õ—ïπï»†ùç±•ç¨ú∞Åô’πç—•Ω∏°î§ÅÏÅ•òÄ°îπ—Ö…ùï–ÄÙÙÙÅ±•ù°—âΩ‡§Åç±ΩÕï1•ù°—âΩ‡†§ÏÅÙ§Ï(ÄÅëΩç’µïπ–πÖëëŸïπ—1•Õ—ïπï»†ù≠ïÂëΩ›∏ú∞Åô’πç—•Ω∏°î§ÅÏÅ•òÄ†Ö±•ù°—âΩ‡πç±ÖÕÕ1•Õ–πçΩπ—Ö•πÃ†ùÖç—•Ÿîú§§Å…ï—’…∏ÏÅ•òÄ°îπ≠ï‰ÄÙÙÙÄùÕçÖ¡îú§Åç±ΩÕï1•ù°—âΩ‡†§ÏÅ•òÄ°îπ≠ï‰ÄÙÙÙÄù……Ω›1ïô–ú§ÅπÖŸ•ùÖ—ï1†¥ƒ§ÏÅ•òÄ°îπ≠ï‰ÄÙÙÙÄù……Ω›I•ù°–ú§ÅπÖŸ•ùÖ—ï1†ƒ§ÏÅÙ§Ï(ÄÅŸÖ»ÅôΩ…¥ÄÙÅëΩç’µïπ–πùï—±ïµïπ—	Â%ê†ùçΩπ—Öç—Ω…¥ú§Ï(ÄÅŸÖ»ÅÕ’ççïÕÃÄÙÅëΩç’µïπ–πùï—±ïµïπ—	Â%ê†ùôΩ…µM’ççïÕÃú§Ï(ÄÅôΩ…¥πÖëëŸïπ—1•Õ—ïπï»†ùÕ’âµ•–ú∞Åô’πç—•Ω∏°î§ÅÏÅîπ¡…ïŸïπ—ïôÖ’±–†§ÏÅôΩ…¥πÕ—Â±îπë•Õ¡±Ö‰ÄÙÄùπΩπîúÏÅÕ’ççïÕÃπç±ÖÕÕ1•Õ–πÖëê†ùÕ°Ω‹ú§ÏÅÕï—Q•µïΩ’–°ô’πç—•Ω∏†§ÅÏÅôΩ…¥π…ïÕï–†§ÏÅôΩ…¥πÕ—Â±îπë•Õ¡±Ö‰ÄÙÄúúÏÅÕ’ççïÕÃπç±ÖÕÕ1•Õ–π…ïµΩŸî†ùÕ°Ω‹ú§ÏÅÙ∞Ä‘¿¿¿§ÏÅÙ§Ï(ÄÅëΩç’µïπ–π≈’ï…ÂMï±ïç—Ω…±∞†ùÖm°…ïôxÙàåâtú§πôΩ…Öç†°ô’πç—•Ω∏°Öπç°Ω»§ÅÏÅÖπç°Ω»πÖëëŸïπ—1•Õ—ïπï»†ùç±•ç¨ú∞Åô’πç—•Ω∏°î§ÅÏÅîπ¡…ïŸïπ—ïôÖ’±–†§ÏÅŸÖ»Å—Ö…ùï–ÄÙÅëΩç’µïπ–π≈’ï…ÂMï±ïç—Ω»°—°•Ãπùï———…•â’—î†ù°…ïòú§§ÏÅ•òÄ°—Ö…ùï–§ÅÏÅŸÖ»ÅΩôôÕï–ÄÙÄ‡¿ÏÅŸÖ»Å—Ω¿ÄÙÅ—Ö…ùï–πùï—	Ω’πë•πù±•ïπ—Iïç–†§π—Ω¿Ä¨Å›•πëΩ‹πÕç…Ω±±dÄ¥ÅΩôôÕï–ÏÅ›•πëΩ‹πÕç…Ω±±Qº°ÏÅ—Ω¿ËÅ—Ω¿∞Åâï°ÖŸ•Ω»ËÄùÕµΩΩ—†úÅÙ§ÏÅÙÅÙ§ÏÅÙ§Ï)Ù§†§Ï(ΩÕç…•¡–¯(ΩâΩë‰¯(Ω°—µ∞¯(
